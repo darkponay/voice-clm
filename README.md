@@ -14,6 +14,8 @@ certificate stops logins, phones or calls with other companies.
 CLM does this work every day, for Unified CM, IM and Presence Service, Unity Connection, Expressway and Cisco Meeting
 Server. It is for the administrator of these servers.
 
+![Find and List Certificates: eleven certificates with their issuer, their end and their status, two of them to look at](docs/images/certificates.png)
+
 ## What it does
 
 - **Certificates are renewed before their end**, every day at the time you choose. The server makes the new key and the

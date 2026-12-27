@@ -74,6 +74,8 @@ For Let's Encrypt:
 5. Click **Test**. Each domain must be "held by this account". (With your own DNS server, this does not try the key:
    **Test Renewal** does, later.)
 
+   ![DNS Account Configuration: a Cloudflare account just tested, which holds both of its domains](images/dns-account.png)
+
 For an internal authority:
 
 1. Open **Certificates > Certificate Authority**, then **Add New**. Select "Create a new authority", then click
@@ -92,6 +94,9 @@ Add each server by its own address: the publisher and each subscriber, each Expr
    the page again with the password fields empty.
 3. If the server's certificate was not signed by a public authority, click **Use the Certificate Presented**. Compare
    the SHA-256 fingerprint with the server's own, as the page says. (A Meeting Server does not have this button.)
+
+   ![Server Configuration: a new Unified CM server, with the fingerprint of its certificate to compare](images/server.png)
+
 4. Click **Use the Host Key Presented**. Compare the key with the server's own, from its console. (An Expressway does
    not have this button.)
 5. Type the **Password**, twice. For CallManager, TVS, CAPF and the like, also fill in **Application Administrator** and

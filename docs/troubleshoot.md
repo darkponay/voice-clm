@@ -50,7 +50,7 @@ the heading when there is no sentence.
 | "The item with key "3" was not found in the database. Please select another item to view." | The server, the certificate or the account was deleted meanwhile | Go back to the list |
 | "A run is in progress: try again once it has ended (Runs > Run History)." | The servers and certificates cannot be deleted during a run | Wait for its end on **Runs > Run History** |
 | "The rights cannot be checked: the list of administrators could not be read from CUCM for 15 minutes" | CUCM does not answer Voice Apps. Your session is still there | [Voice Apps' table on CUCM](https://github.com/darkponay/voice-apps/blob/main/docs/troubleshoot.md#cucm) |
-| "The requested page does not exist." | The address is not one of CLM's: an old bookmark, for example | "click here", on this page, opens the About page |
+| "The requested page does not exist." | The address is not one of CLM's: a mistyped one, for example | "click here", on this page, opens the About page |
 | "An error has occurred" | CLM made a mistake: its log says which one | `journalctl -u voice-clm -n 50 --no-pager`. Load the page again; if it stays, `systemctl restart voice-clm` |
 | "Not Found" at `/clm/` | `web.admin_base_url` is empty in `/etc/voice-clm/config.toml`: there are no pages then | [Set it](reference.md#configuration-file), then `systemctl restart voice-clm` |
 | Your password is refused, nobody can log in | The login page is Voice Apps' | [Its own table](https://github.com/darkponay/voice-apps/blob/main/docs/troubleshoot.md#nobody-can-log-in) |
@@ -74,8 +74,8 @@ configuration file, `sudo -u voice-clm voice-clm check` shows it too.
 
 After a correction: `systemctl restart voice-clm`.
 
-A warning `config.toml still sets ...`, or `config.toml still has a [cucm] section`, stops nothing. The setting is
-ignored: it is on the pages, or on Voice Apps Administration for what every application shares. Remove it from the file.
+A warning `config.toml ...: ignored, ... Remove it from config.toml` stops nothing. What it names has no effect in this
+file: it is set on the pages, or on Voice Apps Administration for what every application shares.
 
 ## A certificate is not valid
 

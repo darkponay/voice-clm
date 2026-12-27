@@ -34,6 +34,8 @@ started by "Schedule". One run at a time: another one is refused until the first
 
 Every administrator manages every server and certificate. Each change is logged with the administrator's user ID.
 
+The pictures in these documents show made-up data, with simple icons in place of CUCM's.
+
 ## See how the certificates are
 
 To see the state of the certificates: open **Certificates > Certificate**. The list shows what the last run or check
@@ -117,6 +119,8 @@ To renew nothing by itself: set **Daily Renewal** to "Disabled". The runs you st
 Change what you want on the certificate's page, then click **Save**. Nothing changes on the server before the next
 renewal.
 
+![Certificate Configuration: the tomcat certificate of a publisher, its issuer, its names and the services to restart](images/certificate.png)
+
 - **A name to add**: type it in **Subject Alternative Names**. If the certificate was issued through CLM, the next daily
   renewal renews it, with the new name. Otherwise, click **Renew Now**.
 - **Another authority**: choose the **Issuer**. The next daily renewal renews the certificate with it.
@@ -156,6 +160,8 @@ To check the CAA records of your domains:
 3. The Status box says "The CAA records of the domains let this account issue their certificates.", or which record to
    add.
 
+   ![Let's Encrypt Settings: the account and the CAA records just checked, nothing to add](images/lets-encrypt-settings.png)
+
 A domain's CAA records say which authorities may sign for it, and may name the accounts allowed. When you clean up a
 DNS zone, keep the record shown in **CAA Record**, on this page.
 
@@ -194,6 +200,9 @@ Apple's systems refuse more than 825.
 The root key is needed again only to replace the issuing certificate. Do not leave it on the server:
 
 1. Open the authority's page.
+
+   ![Certificate Authority Configuration: an authority whose root key is still on the server](images/certificate-authority.png)
+
 2. Type a passphrase of 12 characters at least, twice, then click **Download the Root Key**.
 3. Check that the file opens with its passphrase, and keep it offline.
 4. Click **Delete the Root Key**, then confirm.
@@ -207,6 +216,8 @@ authorities needed, before the installation.
 
 To see what is missing: open **Certificates > Trusted Authorities**. "Lacks ..." names the authorities that a trust
 store needs and does not have.
+
+![Trusted Authorities: nine trust stores, one of them without the two certificates of the internal authority](images/trusted-authorities.png)
 
 To add what is missing now:
 
@@ -225,6 +236,8 @@ To leave an authority as it is on each server: click its name, then **Forget the
 
 Open **Runs > Run History** and click a run. "Results" gives one line per certificate or server. "Everything It Did"
 gives each step, with its time.
+
+![Run Details: a daily renewal that renewed one certificate and found the nine others valid](images/run.png)
 
 | Result of the run | Meaning |
 |---|---|
